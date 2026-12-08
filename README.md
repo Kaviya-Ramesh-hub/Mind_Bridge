@@ -1,166 +1,49 @@
-# MindBridge – AI-Powered Student Mental Wellness & Peer Support Platform
+# MindBridge
 
-**Breaking the silence. Building connections. Supporting student well-being.**
+MindBridge is a student wellbeing and peer-support app with a responsive React/TypeScript frontend and a FastAPI/SQLite backend. The frontend works in **demo mode** without credentials; demo-mode account, check-in, and peer-community data remain in the browser's local storage. With the API running, accounts and community posts are stored in SQLite, and AI requests use Gemini only when a server-side API key is configured.
 
-## 🌟 Overview
+> MindBridge is a wellbeing aid, not a medical service. Mira does not diagnose, provide therapy, or recommend medication. For immediate danger in India call **112**. Tele-MANAS is **14416** (or **1-800-891-4416**); service availability may vary. Check current details with India's Ministry of Health and Family Welfare.
 
-MindBridge is an AI-powered mental wellness and peer-support platform designed to support students experiencing anxiety, depression, academic stress, emotional challenges, and social isolation.
+## Run locally
 
-Many students hesitate to seek professional help because of privacy concerns, social stigma, limited counseling availability, and the fear of being judged. MindBridge aims to bridge this gap by providing a safe, accessible, and supportive digital environment where students can express their feelings, track their emotional well-being, and connect with others.
+Requirements: Node.js 20+ and Python 3.10+.
 
-With AI-powered assistance, anonymous peer interactions, mood tracking, and self-care resources, MindBridge makes mental wellness support more accessible whenever students need it.
+### Frontend
 
-## 🎯 Problem Statement
+```powershell
+npm install
+npm run dev
+```
 
-Students increasingly face mental health challenges, including anxiety, depression, academic pressure, and social isolation. However, traditional campus counseling services often have limited availability, long waiting periods, and privacy concerns.
+Open <http://localhost:5173>.
 
-Students need immediate, discreet, and reliable support, especially during late nights, weekends, and stressful academic periods.
+### API (optional, enables persistent accounts and community data)
 
-The lack of accessible mental wellness resources and anonymous peer-support networks leaves many students without the support they need.
+```powershell
+cd backend
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env
+uvicorn app:app --reload --port 8000
+```
 
-## 💡 Our Solution
+The API creates `backend/mindbridge.db` on first run. For a persistent AI companion, put `GEMINI_API_KEY` in `backend/.env` and set a long random `JWT_SECRET`. The Gemini key is read only by the backend and is never sent to the browser. Without a Gemini key, Mira returns labeled demo responses.
 
-MindBridge provides an integrated digital platform that combines AI assistance, anonymous peer support, emotional wellness tracking, and practical self-care resources.
+The frontend defaults to `http://localhost:8000`; set `VITE_API_URL` in a root `.env` to use another API URL. Set the API's `FRONTEND_ORIGIN` to the frontend origin when deploying. To grant moderator access during a registration, configure a strong server-only `MODERATOR_INVITE_CODE`; never publish that code. Do not rely on an email allowlist alone because this demo does not implement email ownership verification.
 
-It empowers students to:
+## Features
 
-- Express their emotions without fear of judgment.
-- Receive AI-powered emotional support.
-- Connect anonymously with fellow students.
-- Monitor their moods and emotional patterns.
-- Access self-care activities and stress-management resources.
-- Find appropriate crisis-support resources when needed.
+- Private guest mode; optional account registration and login.
+- Mood check-ins, optional journal note, and private mood trend charts.
+- Mira companion with crisis phrase detection, prominent crisis resources, optional conversation-consent control, and server-side Gemini integration.
+- Anonymous community posts, topic filters, search, reactions, comments, report actions, and contact-detail screening.
+- Anonymous topic rooms with polling updates and reportable messages.
+- Moderator API endpoints for reported public posts and room messages; private moods and conversations are not exposed to moderators.
+- Moderator-managed wellness library resources and anonymized aggregate counts.
+- Breathing animation, reflection prompts, mindful breaks, exam focus timer, and stress-to-action suggestions.
+- Support page with India emergency and Tele-MANAS resources.
 
-## ✨ Key Features
+## Important deployment notes
 
-### 1. 🤖 Mira – AI Wellness Companion
-- AI-powered conversational companion.
-- Provides supportive responses to students.
-- Helps students reflect on their feelings.
-- Offers guidance for managing everyday stress.
-
-### 2. 💬 Anonymous Peer Support
-- Connect with other students anonymously.
-- Participate in supportive community discussions.
-- Access peer-listening spaces.
-- Share experiences without revealing personal identity.
-
-### 3. 📊 Mood Tracker & Analytics
-- Record daily moods and emotions.
-- Track emotional patterns over time.
-- Visualize mood history through charts.
-- Encourage self-awareness and emotional reflection.
-
-### 4. 🧘 Self-Care & Wellness Tools
-- Access practical wellness activities.
-- Explore stress-management techniques.
-- Practice relaxation and mindfulness.
-- Build healthier daily habits.
-
-### 5. 🚨 Crisis Support
-- Provides access to relevant crisis-support resources.
-- Helps users identify when additional support may be needed.
-- Encourages reaching out to qualified professionals during serious situations.
-
-### 6. 🎓 Exam Stress Mode
-- Dedicated support for examination-related stress.
-- Helps students manage academic pressure.
-- Provides practical stress-management suggestions.
-
-### 7. ⚡ Stress-to-Action
-- Helps students turn overwhelming feelings into manageable steps.
-- Encourages breaking down challenges into smaller actions.
-- Supports positive and practical coping strategies.
-
-### 8. 🔐 Privacy & Safety
-- Authentication and guest-access options.
-- Anonymous peer interactions.
-- Community moderation and safety mechanisms.
-- Privacy-conscious user experience.
-
-## 🛠️ Technology Stack
-
-The project uses modern web technologies and AI-powered capabilities.
-
-Update this section with the exact technologies and services used in your implementation.
-
-- **Frontend:** [Add your frontend technologies]
-- **Backend:** [Add your backend technology, if implemented]
-- **AI Integration:** [Add your AI model/API]
-- **Database:** [Add your database]
-- **Development Tool:** Google Antigravity
-- **Version Control:** Git & GitHub
-
-## 🚀 Getting Started
-
-Follow these steps to run MindBridge locally.
-
-### Prerequisites
-
-- Node.js and npm (if using a Node.js-based frontend)
-- Git
-- Required environment variables and API credentials, if applicable
-
-### Installation
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/Kaviya-Ramesh-hub/Mind-Bridge.git
-   ```
-
-2. Navigate to the project directory:
-
-   ```bash
-   cd Mind-Bridge
-   ```
-
-3. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-4. Configure the required environment variables using the provided environment template.
-
-5. Start the development server:
-
-   ```bash
-   npm run dev
-   ```
-
-6. Open the local URL displayed in your terminal.
-
-*Note: These commands assume a Node.js frontend with an npm-based development setup. Follow your project's actual configuration if the scripts differ.*
-
-## 🌍 Our Vision
-
-We believe that mental wellness support should be accessible to every student, regardless of time, location, or social barriers.
-
-MindBridge aims to create a supportive digital environment where students feel heard, understood, and connected.
-
-**Because no student should have to face their struggles alone.**
-
-## 🔮 Future Enhancements
-
-- More personalized AI wellness experiences.
-- Expanded peer-support communities.
-- Multilingual accessibility.
-- Enhanced emotional wellness analytics.
-- Integration with campus counseling services.
-- Improved crisis-resource discovery.
-
-## ⚠️ Important Disclaimer
-
-MindBridge is a student wellness support platform and is not a substitute for professional mental healthcare, medical diagnosis, or emergency services. AI-generated responses are not professional medical advice. Students experiencing serious mental health difficulties should seek assistance from qualified professionals or appropriate emergency services.
-
-## 👥 Project Information
-
-**Project Name:** MindBridge  
-**Category:** Artificial Intelligence | Mental Wellness | Student Support  
-**Development Tool:** Google Antigravity  
-**Repository:** [MindBridge – GitHub](https://github.com/Kaviya-Ramesh-hub/Mind-Bridge)
-
----
-
-**MindBridge – Your space to express, connect, and grow. ❤️**
+This project is a hackathon-ready starting point, not a clinical or production security certification. Before a public launch, deploy behind HTTPS; configure a unique strong `JWT_SECRET`; add rate limiting, email verification, password reset, abuse throttling, operational monitoring, and a managed database; configure a moderator bootstrap/invitation flow; verify current support numbers and policies; review privacy, consent, retention, and crisis escalation with qualified professionals; and test the safety flows with an institution's safeguarding team. Do not put secrets in `VITE_*` variables.
